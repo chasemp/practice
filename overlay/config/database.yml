@@ -1,0 +1,18 @@
+# Postgres configuration used by this practice kit.
+# scripts/setup.sh copies this file over the app's config/database.yml.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("PGHOST", "localhost") %>
+  port: <%= ENV.fetch("PGPORT", "5432") %>
+  username: <%= ENV.fetch("PGUSER", "postgres") %>
+  password: <%= ENV.fetch("PGPASSWORD", "postgres") %>
+  pool: 5
+
+development:
+  <<: *default
+  database: railsgoat_development
+
+test:
+  <<: *default
+  database: railsgoat_test

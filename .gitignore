@@ -1,0 +1,9 @@
+# The practice app is cloned by scripts/setup.sh and keeps its own git history.
+/app/
+
+# Answer-key specs set aside by setup.sh. Do not open during a run.
+/.answers/
+
+# Archived runs and per-run output.
+/runs/
+/notes/

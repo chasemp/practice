@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      # The practice app's Gemfile has a MySQL group we do not need.
+      BUNDLE_WITHOUT: mysql
+      # Rails blocks unknown host names in development. Allow the Codespaces port-forwarding domains.
+      RAILS_DEVELOPMENT_HOSTS: ".app.github.dev,.githubpreview.dev"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
